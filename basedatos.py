@@ -37,6 +37,7 @@ CREATE TABLE IF NOT EXISTS documentos (
     cufe                TEXT PRIMARY KEY,
     nit_emisor          TEXT,
     nombre_emisor       TEXT,
+    fecha_emision       TEXT,
     numero_factura      TEXT,
     descripcion         TEXT,
     subtotal            REAL,
@@ -52,6 +53,7 @@ CREATE TABLE IF NOT EXISTS documentos (
 );
 
 CREATE INDEX IF NOT EXISTS ix_doc_emisor  ON documentos(nit_emisor);
+CREATE INDEX IF NOT EXISTS ix_doc_fecha   ON documentos(fecha_emision);
 
 CREATE TABLE IF NOT EXISTS lotes (
     id_lote         INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -68,9 +70,9 @@ CREATE TABLE IF NOT EXISTS lotes (
 """
 
 CAMPOS = [
-    "cufe", "nit_emisor", "nombre_emisor", "numero_factura", "descripcion",
-    "subtotal", "base_gravable", "iva", "inc", "ica", "otros_impuestos",
-    "total_impuestos", "total_factura",
+    "cufe", "nit_emisor", "nombre_emisor", "fecha_emision", "numero_factura",
+    "descripcion", "subtotal", "base_gravable", "iva", "inc", "ica",
+    "otros_impuestos", "total_impuestos", "total_factura",
 ]
 
 

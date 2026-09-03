@@ -1,6 +1,22 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+"""
+INTERFAZ — ventana sencilla para el auxiliar contable
+========================================================
 
+Envuelve extractor_dian.py y basedatos.py en una ventana con botones, para
+no depender de la línea de comandos en el uso diario. Pensada para correrse
+con doble clic (o desde el acceso directo que se explica más abajo).
+
+Requiere que extractor_dian.py y basedatos.py estén en la MISMA carpeta que
+este archivo, y las mismas librerías ya instaladas:
+
+    pip install openpyxl pdfplumber pikepdf requests
+
+Uso: doble clic sobre este archivo, o desde la terminal:
+
+    python interfaz.py
+"""
 
 from __future__ import annotations
 

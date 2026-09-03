@@ -1,4 +1,42 @@
+# -*- coding: utf-8 -*-
+"""
+DESCARGADOR — obtiene los documentos del portal público de la DIAN
+===================================================================
 
+Toma el CUFE (y el NIT del emisor, que sirve de contraseña del PDF), consulta
+la página pública del catálogo, descarga el archivo y lo guarda en disco con
+el CUFE como nombre.
+
+Diseño pensado para lotes de cientos de documentos:
+
+  * Manifiesto en disco (JSON) -> el proceso es REANUDABLE. Si se cae en el
+    documento 500, la siguiente corrida arranca en el 501.
+  * Reintentos con espera creciente ante errores de red.
+  * Pausa configurable entre peticiones, para no golpear el portal.
+  * Nunca vuelve a descargar un documento que ya está en disco.
+
+====================================================================
+ DESACTUALIZADO (13-ago-2026) — NO USAR PARA EL LOTE REAL
+====================================================================
+Prueba en vivo confirmó que el portal público está protegido con Cloudflare
+(challenges.cloudflare.com/cdn-cgi/challenge-platform/...): el botón
+"Descargar PDF" no es un enlace, dispara una petición que solo se resuelve
+tras superar un desafío que el navegador ejecuta en tiempo real. Un script
+con `requests` no puede replicar eso — no es un bug de esta implementación,
+es una barrera puesta a propósito contra este tipo de automatización.
+
+En la prueba real, las 5 descargas "exitosas" resultaron ser todas el mismo
+documento equivocado (la Política de Seguridad de la DIAN, un PDF genérico
+de la página), en vez de la factura. Falló en silencio, sin lanzar error.
+
+RUTA VIGENTE: usar el descargue masivo nativo del portal autenticado (con
+firma digital), que no pasa por esta consulta pública. Bajar el ZIP ahí,
+descomprimirlo en la carpeta `descargas`, y correr extractor_dian.py SIN
+`--descargar`. Este módulo se deja en el repositorio por si en el futuro se
+quiere retomar con automatización de navegador real (Playwright/Selenium
+con perfil no-headless), que sí puede superar el desafío de Cloudflare,
+pero es un desarrollo aparte y no forma parte del flujo actual.
+"""
 
 from __future__ import annotations
 

@@ -711,6 +711,7 @@ def validar(facturas: dict[str, Factura]) -> dict[str, int]:
 ENCABEZADOS = [
     ("nit_emisor", "NIT Emisor", 14),
     ("nombre_emisor", "Nombre Emisor", 42),
+    ("fecha_emision", "Fecha de factura", 16),
     ("numero_factura", "Número de factura", 20),
     ("descripcion", "Descripción", 60),
     ("subtotal", "Subtotal", 18),
